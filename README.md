@@ -21,9 +21,9 @@ El projecte té com a finalitat tancar el cicle dels residus orgànics generats 
 ---
 
 ## 3. Criteris Mínims d'Èxit
-1. **Pàgina web / Repositori informatiu:** Un espai web operatiu (per exemple, mitjançant GitHub Pages) que presenti el projecte, la metodologia, les dades de recollida estimades i els resultats.
-2. **Prototip funcional o demostrador:** Disseny d'una maqueta o prototip físic/digital (p. ex., mostra de substrat/compost enriquit, disseny d'un contenidor modular específic per a cafeteries o dashboard de seguiment de quilos recollits).
-3. **Pla complet de gestió:** Documentació de la WBS, matriu de riscos, anàlisi de stakeholders, pressupost i cronograma d'implementació.
+1. **Pàgina web / Repositori informatiu:** GitHub Pages que presenti el projecte, la metodologia, les dades de recollida estimades i els resultats.
+3. **Pàgina web:** Plataforma web d'economia circular amb accés per rols (usuaris, cafeteries i administració) per registrar, visualitzar i gestionar la recollida de marro de cafè de les cafeteries de la UAB i la seva transformació en compost per als horts del campus i biomaterials al CircuLab.
+2. **Pla complet de gestió:** Documentació de la WBS, matriu de riscos, anàlisi de stakeholders, pressupost i cronograma d'implementació.
 
 ---
 
