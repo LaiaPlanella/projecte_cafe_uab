@@ -1,0 +1,135 @@
+:root{--g900:#00391c;--g800:#005a2d;--g700:#00763c;--g500:#2fa05a;--g300:#8fd0a5;--g100:#e3f4e8;--g50:#f4fbf6;--cafe:#6b4226;--gold:#f2b705;--ink:#12251a;--mute:#4d6656;--card:#fff;--line:#cfe5d6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--g50);color:var(--ink);font:17px/1.65 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;width:100%}
+h1,h2,h3,h4{line-height:1.15;margin:0 0 .6rem}
+
+/* Barra superior i navegació per pantalles */
+.top{position:sticky;top:0;z-index:1000;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between;align-items:center;padding:.85rem 5vw;background:var(--g900);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.top a{color:#fff;text-decoration:none}
+.brand{font-weight:800;font-size:1.3rem}.brand::before{content:"☕ ";}
+
+#main-nav{display:flex;flex-wrap:wrap;gap:.4rem}
+.nav-tab{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.45rem 1rem;font-size:.92rem;font-weight:600;cursor:pointer;transition:.2s}
+.nav-tab:hover{background:rgba(255,255,255,.2)}
+.nav-tab.active{background:var(--gold);color:var(--g900);border-color:var(--gold);font-weight:800}
+
+.auth-bar{display:flex;align-items:center;gap:.6rem}
+.badge{background:var(--g700);border:1px solid var(--g300);color:#fff;padding:.3rem .75rem;border-radius:999px;font-size:.85rem;font-weight:700}
+.btn-auth{padding:.45rem .95rem;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;border:0;background:var(--gold);color:var(--g900)}
+.ghost-light{background:transparent;border:1.5px solid #fff;color:#fff}
+.ghost-light:hover{background:rgba(255,255,255,.15)}
+
+/* Modal d'inici de sessió */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,25,12,.7);backdrop-filter:blur(3px);z-index:2000;display:grid;place-items:center;padding:1rem}
+.modal-backdrop[hidden]{display:none}
+.modal-box{background:#fff;border-radius:16px;max-width:460px;width:100%;padding:1.8rem;position:relative;box-shadow:0 20px 40px rgba(0,0,0,.35);border-top:6px solid var(--g700)}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--g100);color:var(--g900);border:0;width:34px;height:34px;border-radius:50%;font-weight:800;cursor:pointer;padding:0}
+.modal-sub{color:var(--mute);font-size:.95rem;margin-bottom:1.2rem}
+.panel-form{display:grid;gap:.9rem}
+.panel-form label{display:grid;gap:.3rem;font-weight:600;color:var(--g800);font-size:.95rem}
+.panel-form input{border:1.5px solid var(--line);padding:.7rem;border-radius:8px;font:inherit}
+.creds-box{margin-top:1.2rem;font-size:.86rem}
+.creds-box ul{margin:.5rem 0 0;padding-left:1.2rem;max-height:160px;overflow-y:auto}
+
+/* Seccions generals */
+section{padding:3.2rem max(5vw,calc((100vw - 1040px)/2))}
+section:nth-of-type(even){background:#fff}
+h2{font-size:1.95rem;color:var(--g800);position:relative;padding-bottom:.6rem;margin-bottom:1.2rem}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;border-radius:2px;background:var(--gold)}
+
+/* Hero Pantalla 1 */
+.hero{color:#fff;padding-top:4.8rem;padding-bottom:4.5rem;background:radial-gradient(circle at 85% 20%,rgba(143,208,165,.35),transparent 45%),linear-gradient(135deg,var(--g900),var(--g700));position:relative;overflow:hidden}
+.hero::after{content:"☕";position:absolute;right:6vw;bottom:-2rem;font-size:15rem;opacity:.08;pointer-events:none}
+.hero h1{font-size:clamp(2.1rem,5.5vw,3.8rem);font-weight:800;max-width:18ch}
+.hero p{max-width:62ch;font-size:1.1rem}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:1.4rem}
+.note{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:.35rem .95rem;font-size:.88rem}
+.btn-cta{background:var(--gold);color:var(--g900);border:0;padding:.65rem 1.2rem;border-radius:8px;font-weight:800;cursor:pointer;font-size:.95rem}
+
+/* Capçaleres Pantalles 2 i 3 */
+.role-header{color:#fff;padding-top:3.5rem;padding-bottom:3rem}
+.cafe-banner{background:linear-gradient(135deg,var(--cafe),#4a2c18)}
+.admin-banner{background:linear-gradient(135deg,#102a43,#243b53)}
+.role-tag{display:inline-block;background:rgba(255,255,255,.18);padding:.25rem .8rem;border-radius:999px;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.6rem}
+.role-header h1{font-size:clamp(1.8rem,4vw,2.8rem)}
+.role-header p{max-width:65ch;opacity:.92;margin:0}
+
+/* KPIs i barra */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem}
+.kpis div{background:linear-gradient(160deg,var(--g700),var(--g800));color:#fff;border-radius:16px;padding:1.3rem;box-shadow:0 8px 20px rgba(0,90,45,.2)}
+.big{margin:0 0 .4rem;display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap;font-size:2.8rem;font-weight:800;line-height:1;color:#fff}
+.big b,.big i{font-size:inherit;font-weight:800;font-style:normal}
+.kpis small{display:block;color:var(--g300);font-size:.98rem;line-height:1.35}
+.bar{height:18px;background:var(--g100);border-radius:9px;margin:1.4rem 0;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g500),var(--gold));transition:width .8s}
+.calc{background:var(--g100);border-radius:12px;padding:1rem 1.2rem}
+.calc select{margin-left:.5rem;padding:.45rem;border:1px solid var(--g500);border-radius:8px;background:#fff;font:inherit}
+.calc p{margin:.6rem 0 0;font-weight:600;color:var(--g800)}
+
+/* Mapa */
+#map{height:440px;border-radius:16px;border:3px solid var(--g500);box-shadow:0 8px 24px rgba(0,90,45,.15)}
+
+/* Podi i rànquing */
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:.8rem;margin:1.5rem 0 2rem}
+.step{flex:1;max-width:210px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.15rem}
+.step strong{color:var(--g800);line-height:1.2}.step .medal{font-size:2.2rem;line-height:1}
+.step .blk{width:100%;display:grid;place-items:center;font-size:2rem;font-weight:800;color:#fff;border-radius:12px 12px 0 0;margin-top:.4rem}
+.p1 .blk{height:145px;background:linear-gradient(180deg,#f7c92b,#c99700);color:var(--g900)}
+.p2 .blk{height:105px;background:linear-gradient(180deg,#cfd8d2,#8fa096);color:var(--g900)}
+.p3 .blk{height:75px;background:linear-gradient(180deg,#e0b48a,#a8703e);color:var(--g900)}
+
+.rank{list-style:none;padding:0;margin:1.2rem 0}
+.rank li{display:grid;grid-template-columns:2.4rem 1fr 5.5rem;gap:.3rem .9rem;align-items:center;margin:.85rem 0}
+.rank .n{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--g100);color:var(--g800);display:grid;place-items:center;font-weight:800}
+.rank li:nth-child(1) .n{background:var(--gold);color:var(--g900)}
+.rank li:nth-child(2) .n{background:#c9d3cd}.rank li:nth-child(3) .n{background:#d9a77c}
+.rank .b{height:22px;background:var(--g100);border-radius:12px;overflow:hidden}
+.rank .b i{display:block;height:100%;background:linear-gradient(90deg,var(--g700),var(--g500));border-radius:12px}
+.rank .v{text-align:right;font-weight:700;color:var(--g800)}.rank .nm{grid-column:2/3;font-size:.94rem;color:var(--mute);margin-top:-.35rem}
+
+/* Targetes i fluxos */
+.lead{font-size:1.1rem;max-width:70ch}
+.flow{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1.4rem 0 1.8rem}
+.flow span{background:var(--g700);color:#fff;border-radius:999px;padding:.4rem 1rem;font-weight:600;font-size:.95rem}
+.flow span:not(:last-child)::after{content:" ›";color:var(--gold);margin-left:.5rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.cols.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+article{background:#fff;border:1px solid var(--line);border-top:5px solid var(--g500);border-radius:14px;padding:1.2rem 1.3rem;box-shadow:0 4px 14px rgba(0,90,45,.07)}
+section:nth-of-type(even) article{background:var(--g50)}
+.proc article{text-align:center}
+article h3{color:var(--g800);font-size:1.22rem;margin-bottom:.5rem}
+
+/* Formularis i panells */
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;background:linear-gradient(135deg,var(--g800),var(--g700));color:#fff;border-radius:16px;padding:1.4rem;margin-top:1.5rem}
+.visit h3,.visit p{grid-column:1/-1;margin:0}
+input{padding:.7rem;border:0;border-radius:8px;font:inherit}
+button{padding:.7rem 1.2rem;border:0;border-radius:8px;background:var(--gold);color:var(--g900);font:inherit;font-weight:800;cursor:pointer}
+button:hover{filter:brightness(1.06)}
+.ghost{background:transparent;border:2px solid var(--g700);color:var(--g700)}
+
+.reg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem}
+.panel{background:var(--g50);border:1px solid var(--line);border-top:5px solid var(--g500);border-radius:14px;padding:1.4rem;display:grid;gap:.85rem;align-content:start}
+.panel label{display:grid;gap:.3rem;font-weight:600;color:var(--g800)}
+.panel input{border:1px solid var(--line);background:#fff}
+.info-cafe{border-top-color:var(--cafe)}
+.mini-kpi{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:.75rem 1rem;border-radius:10px;border:1px solid var(--line)}
+.mini-kpi strong{font-size:1.3rem;color:var(--g800)}
+.info-cafe hr{border:0;border-top:1px solid var(--line);width:100%;margin:.2rem 0}
+.info-cafe ul{margin:0;padding-left:1.2rem;font-size:.95rem}
+
+/* Taules i Administració */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:.8rem;font-size:.94rem;background:#fff}
+th{background:var(--g700);color:#fff}
+th:first-child{border-radius:8px 0 0 0}th:last-child{border-radius:0 8px 0 0}
+td,th{text-align:left;padding:.6rem .75rem;border-bottom:1px solid var(--line)}
+.admin-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1rem}
+.btn-del{background:#fee2e2;color:#b91c1c;padding:.3rem .65rem;font-size:.82rem;border-radius:6px;font-weight:700}
+.btn-del:hover{background:#fecaca}
+.filt{display:block;margin:.6rem 0;font-weight:600}.filt select{padding:.4rem;border-radius:8px;border:1px solid var(--g500);font:inherit}
+
+#login-msg,#entry-msg,#visit-msg{font-weight:600;margin:0}
+.err{color:#b3261e!important}
+footer{padding:2rem 5vw;text-align:center;background:var(--g900);color:var(--g300);font-size:.92rem}

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circular Cafè UAB</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#" data-view="public">Circular Cafè UAB</a>
+  
+  <!-- Navegació dinàmica segons el rol -->
+  <nav id="main-nav">
+    <button type="button" class="nav-tab active" data-view="public">1. Projecte i Impacte</button>
+    <button type="button" class="nav-tab" data-view="cafe" id="tab-cafe" hidden>2. Entrada de dades (Cafeteria)</button>
+    <button type="button" class="nav-tab" data-view="admin" id="tab-admin" hidden>3. Administració</button>
+  </nav>
+
+  <!-- Estat de la sessió a la barra superior -->
+  <div class="auth-bar">
+    <span id="user-badge" class="badge" hidden></span>
+    <button type="button" id="btn-open-login" class="btn-auth">Inicia sessió</button>
+    <button type="button" id="btn-logout" class="btn-auth ghost-light" hidden>Tancar sessió</button>
+  </div>
+</header>
+
+<!-- MODAL D'INICI DE SESSIÓ -->
+<div id="login-modal" class="modal-backdrop" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <button type="button" id="btn-close-login" class="modal-close" aria-label="Tancar">✕</button>
+    <h2 id="login-title">Accés a la plataforma</h2>
+    <p class="modal-sub">Introdueix el teu usuari i contrasenya per accedir al teu panell personalitzat.</p>
+    
+    <form id="login-form" class="panel-form">
+      <label>Usuari
+        <input id="u" placeholder="Ex: enginyeria, admin o estudiant" autocomplete="username" required>
+      </label>
+      <label>Contrasenya
+        <input id="p" type="password" placeholder="Contrasenya" autocomplete="current-password" required>
+      </label>
+      <button type="submit">Entrar</button>
+      <p id="login-msg" role="status"></p>
+    </form>
+
+    <details class="creds-box">
+      <summary>Credencials de prova (Simulació)</summary>
+      <ul id="creds"></ul>
+    </details>
+  </div>
+</div>
+
+<main>
+  <!-- ========================================================= -->
+  <!-- PANTALLA 1: USUARIS / INFORMACIÓ DEL PROJECTE (PÚBLICA)   -->
+  <!-- ========================================================= -->
+  <div id="view-public" class="view-screen">
+    <section id="objectiu" class="hero">
+      <h1>El teu cafè té una segona vida a l'hort de la UAB</h1>
+      <p>Cada dia, les cafeteries del campus generen una gran quantitat de marro de cafè. Circular Cafè UAB el recull, el transforma en compost per als Horts de la UAB i en mesura l'impacte ambiental.</p>
+      <p>Aquí pots seguir quant marro es recull, quina facultat lidera la competició i quin CO₂ evitem entre tots.</p>
+      <div class="hero-actions">
+        <span class="note">Dades simulades per a la demostració del pilot.</span>
+        <button type="button" id="hero-login-cta" class="btn-cta">Accés Cafeteries / Administració</button>
+      </div>
+    </section>
+
+    <section id="panell">
+      <h2>Panell d'impacte global</h2>
+      <div class="kpis">
+        <div><p class="big"><b id="k-kg">0</b><i>kg</i></p><small>de marro de cafè recollits a les cafeteries del campus</small></div>
+        <div><p class="big"><b id="k-co2">0</b><i>kg CO₂e</i></p><small>d'emissions que no han arribat a l'atmosfera</small></div>
+        <div><p class="big"><b id="k-compost">0</b><i>kg</i></p><small>de compost que alimentarà els Horts de la UAB</small></div>
+        <div><p class="big"><b id="k-meta">0</b><i>%</i></p><small>de l'objectiu de 400 kg de la fase pilot</small></div>
+      </div>
+      <div class="bar"><i id="meta-bar"></i></div>
+      <div class="calc">
+        <label>Factor d'emissió evitada
+          <select id="factor">
+            <option value="1.1">1,1 kg CO₂e/kg (model de l'equip)</option>
+            <option value="0.6">0,6 kg CO₂e/kg (conservador, Planet Ark)</option>
+            <option value="0.7">0,7 kg CO₂e/kg (només abocador, C4CEC)</option>
+          </select>
+        </label>
+        <p id="tones"></p>
+      </div>
+    </section>
+
+    <section id="mapa">
+      <h2>Cafeteries participants</h2>
+      <p>Els punts de restauració de la UAB, a Bellaterra i a Sabadell. Fes clic en un marcador per veure els kg aportats.</p>
+      <div id="map" role="application" aria-label="Mapa de cafeteries"></div>
+    </section>
+
+    <section id="rànquing">
+      <h2>Rànquing per facultat</h2>
+      <p>La competició acaba el <strong id="deadline"></strong>. Guanya la facultat que hagi recollit més kg de marro.</p>
+      <div id="podium" class="podium" aria-label="Podi"></div>
+      <ol id="ranking" class="rank"></ol>
+    </section>
+
+    <section id="procés">
+      <h2>Què fem amb el marro?</h2>
+      <p class="lead">El marro és un residu que, si va a l'abocador, genera metà. Si el compostem, es converteix en un recurs per a la terra del campus.</p>
+      <div class="flow"><span>Cafeteria</span><span>Cubell hermètic</span><span>Ruta setmanal</span><span>Compostera</span><span>Horts de la UAB</span></div>
+      <div class="cols proc">
+        <article><h3>🪣 Recollida</h3><p>Instal·lem cubells hermètics de 20 L a les barres de les cafeteries i formem el personal perquè separi el marro. Una ruta setmanal el porta cap als horts.</p></article>
+        <article><h3>🌱 Compostatge</h3><p>Barregem el marro amb compost orgànic i el remenem de manera controlada. En el procés el material perd entre un 35% i un 40% del seu pes inicial.</p></article>
+        <article><h3>🥕 Abonament de l'hort</h3><p>El compost que en resulta s'aplica als Horts de la UAB. Hi augmenta la matèria orgànica, hi millora la retenció d'aigua i n'estructura el sòl.</p></article>
+        <article><h3>🌍 CO₂ estalviat</h3><p>Compostar el marro en lloc d'abocar-lo evita emissions de metà. Segons les fonts, entre 0,6 i 1,1 kg de CO₂e per cada kg de marro.</p></article>
+      </div>
+    </section>
+
+    <section id="circulab">
+      <h2>Recerca de nous materials al CircuLab</h2>
+      <p class="lead">El compost no és l'únic futur del marro. Al CircuLab de la UAB s'explora com convertir aquest residu en materials i productes nous.</p>
+      <div class="cols proc">
+        <article><h3>🧪 Biomaterials</h3><p>Proves de plaques i peces fetes amb marro i lligants naturals, com a alternativa a materials d'origen fòssil.</p></article>
+        <article><h3>🎨 Prototips de producte</h3><p>Objectes de disseny i peces útils a partir del residu, per demostrar que el marro té valor més enllà de l'hort.</p></article>
+        <article><h3>🍄 Substrat per a bolets</h3><p>El marro es pot fer servir com a base de cultiu de bolets, una via de reutilització que tanca el cicle dins del campus.</p></article>
+        <article><h3>🔥 Altres usos</h3><p>Es poden estudiar també altres sortides, com els pèl·lets combustibles, per aprofitar la part del marro que no vagi al compost.</p></article>
+      </div>
+      <form id="visit" class="visit">
+        <h3>Concerta una visita al CircuLab</h3>
+        <p>Vine a veure com treballem el marro. Omple el formulari i enviarem la sol·licitud a l'equip gestor.</p>
+        <input name="nom" placeholder="Nom" required>
+        <input name="email" type="email" placeholder="Correu" required>
+        <input name="data" type="date" required>
+        <input name="persones" type="number" min="1" max="30" value="1" aria-label="Persones">
+        <button type="submit">Enviar sol·licitud</button>
+        <p id="visit-msg" role="status"></p>
+      </form>
+    </section>
+
+    <section id="premis">
+      <h2>Premis i descomptes</h2>
+      <div class="cols two">
+        <article><h3>🏆 Premi a la facultat</h3><p>La facultat guanyadora rep una <strong>inversió per a un projecte de sostenibilitat</strong> al seu centre, decidida amb la seva comunitat.</p></article>
+        <article><h3>🎟️ Descomptes per a usuaris</h3><ul id="tiers"></ul></article>
+      </div>
+    </section>
+
+    <section id="dades">
+      <h2>Fonts de dades</h2>
+      <ul class="src">
+        <li><a href="https://www.uab.cat/web/els-restaurants/altres-restaurants-1345708469444.html">UAB, Servei de Restauració: llistat de cafeteries</a></li>
+        <li><a href="https://www.uab.cat/doc/carta-de-serveis-restauracio">UAB, Carta de serveis de restauració</a></li>
+        <li>Coordenades dels punts del mapa: Google Maps · Mapa satèl·lit: Esri / Leaflet</li>
+        <li><a href="https://iris.polito.it/retrieve/handle/11583/3011567/989225">C4CEC (2025): més de 700 kg CO₂e per tona de marro a l'abocador</a></li>
+        <li><a href="https://tataconsumer.com/news/map-coffee-applauded-its-commitment-recycling-coffee-4-planet-arks-report">Coffee 4 Planet Ark: ~0,6 kg CO₂e per kg desviat</a></li>
+        <li>Teoria del Canvi del projecte: 1,1 kg CO₂e per kg (440 kg per 400 kg)</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PANTALLA 2: ENTRADA DE DADES (PERSONAL DE CAFETERIA)      -->
+  <!-- ========================================================= -->
+  <div id="view-cafe" class="view-screen" hidden>
+    <section class="role-header cafe-banner">
+      <span class="role-tag">Panell de Cafeteria</span>
+      <h1>Registre de recollida · <span id="cafe-title"></span></h1>
+      <p>Benvingut/da al punt de registre. Introdueix els quilos de marro separats avui abans de la recollida setmanal.</p>
+    </section>
+
+    <section>
+      <div class="reg">
+        <form id="entry" class="panel">
+          <h3>Nova aportació de marro</h3>
+          <label>Data de la recollida <input id="e-date" type="date" required></label>
+          <label>Quantitat de marro (kg) <input id="e-kg" type="number" min="0.1" step="0.1" placeholder="Ex: 4.5" required></label>
+          <label>Observacions (opcional) <input id="e-notes" type="text" placeholder="Ex: Cubell ple, sense filtres de paper"></label>
+          <button type="submit">Desar recollida</button>
+          <p id="entry-msg" role="status"></p>
+        </form>
+
+        <div class="panel info-cafe">
+          <h3>Resum de la teva cafeteria</h3>
+          <div class="mini-kpi">
+            <span>Total acumulat:</span>
+            <strong id="cafe-total-kg">0 kg</strong>
+          </div>
+          <div class="mini-kpi">
+            <span>Posició actual al rànquing:</span>
+            <strong id="cafe-rank-pos">-</strong>
+          </div>
+          <hr>
+          <h4>Protocol ràpid per al personal</h4>
+          <ul>
+            <li><strong>Només marro de cafè:</strong> sense tovallons, sucre, càpsules ni gots.</li>
+            <li><strong>Tapa tancada:</strong> mantén el cubell hermètic tancat per evitar floridura.</li>
+            <li><strong>Dia de recollida:</strong> cada dimecres de 10:00 h a 12:00 h.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Històric de les vostres entregues</h2>
+      <table id="cafe-hist-table"></table>
+    </section>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PANTALLA 3: ADMINISTRACIÓ (NOMÉS EQUIPS GESTORS)          -->
+  <!-- ========================================================= -->
+  <div id="view-admin" class="view-screen" hidden>
+    <section class="role-header admin-banner">
+      <span class="role-tag">Àrea Privada · Administració</span>
+      <h1>Gestió i Control del Projecte</h1>
+      <p>Accés exclusiu per a l'equip coordinador del projecte i personal tècnic de sostenibilitat.</p>
+    </section>
+
+    <section>
+      <h2>Estat operatiu per cafeteria</h2>
+      <div class="admin-actions">
+        <button type="button" id="btn-export-csv">📥 Exportar totes les dades (CSV)</button>
+        <button type="button" id="btn-reset-demo" class="ghost">🔄 Restablir dades inicials de prova</button>
+      </div>
+      <div class="table-wrap">
+        <table id="admin-summary-table"></table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Registre complet d'entrades (amb control d'edició)</h2>
+      <p>Pots filtrar per facultat o eliminar registres introduïts per error pel personal.</p>
+      <label class="filt">Filtrar per facultat: <select id="admin-hist-fac"></select></label>
+      <div class="table-wrap">
+        <table id="admin-hist-table"></table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sol·licituds de visita al CircuLab rebudes</h2>
+      <p>Llistat intern de persones i grups que han demanat visitar el laboratori des de la pantalla pública.</p>
+      <div class="table-wrap">
+        <table id="admin-visits-table"></table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>Treball de Gestió de Projectes, UAB. Clara Herraez, Lucía López, Laia Planella, Júlia Sicart.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
