@@ -70,7 +70,7 @@ S'ha desenvolupat una aplicació web *frontend* (HTML5, CSS3 i JavaScript *vanil
 
    * Gestió de les sol·licituds de visita al CircuLab rebudes des del formulari públic.
 
-### B. Memòria Tècnica i Pla de Gestió (`MEMÒRIA.pdf`)
+### B. Memòria Tècnica i Pla de Gestió (`Clara_Lucía_Laia_Júlia_Memòria_Café_UAB`)
 
 Documentació completa de l'abast, viabilitat i planificació del pilot de 4 setmanes (30 dies laborals incloent preparació i avaluació):
 
