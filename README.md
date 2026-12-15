@@ -1,34 +1,108 @@
-# projecte_cafe_uab
-Projecte Residus de cafè i matèria orgànica a les cafeteries de la UAB
+# ☕ Circular Cafè UAB
+
+**El teu cafè té una segona vida a l'hort de la UAB**
+
+Repositori oficial i prototip funcional del projecte **Circular Cafè UAB**, desenvolupat dins l'assignatura de *Gestió de Projectes* (GCIS, Universitat Autònoma de Barcelona).
 
 ## 1. Informació General
-* **Enfocament territorial:** Campus UAB (Vila / Facultats)
-* **Àmbit temàtic:** Economia circular, gestió de residus orgànics i bioeconomia
-* **Grup:** [3]
-* **Membres:** [Clara], [Laia], [Lucía], [Júlia]
 
----
+* **Enfocament territorial:** Campus UAB (Bellaterra i Campus de Sabadell)
 
-## 2. Objectius i Finalitats del Projecte
-El projecte té com a finalitat tancar el cicle dels residus orgànics generats per l'alt consum de cafè a les cafeteries, restaurants i facultats de la Universitat Autònoma de Barcelona, transformant un residu en un recurs de proximitat.
+* **Àmbit temàtic:** Economia circular, gestió de residus orgànics, bioeconomia i *Smart Campus*
 
-### Objectius principals:
-* **Quantificació i diagnòstic:** Estimar el volum setmanal de marros de cafè generats a les principals cafeteries del campus de la UAB.
-* **Model de recollida selectiva:** Dissenyar un circuit logístic senzill i eficient de segregació en origen i recollida periòdica.
-* **Valorització local:** Avaluar vies d'aprofitament circular dels marros de cafè (adob per als horts del campus, substrat per a compostatge o formulació de prototips de producte derivat).
-* **Sensibilització:** Fomentar la implicació de la comunitat universitària i el personal de restauració en la minimització de residus.
+* **Grup:** Grup 3
 
----
+* **Autoria:**
 
-## 3. Criteris Mínims d'Èxit
-1. **Pàgina web / Repositori informatiu:** GitHub Pages que presenti el projecte, la metodologia, les dades de recollida estimades i els resultats.
-3. **Pàgina web:** Plataforma web d'economia circular amb accés per rols (usuaris, cafeteries i administració) per registrar, visualitzar i gestionar la recollida de marro de cafè de les cafeteries de la UAB i la seva transformació en compost per als horts del campus i biomaterials al CircuLab.
-2. **Pla complet de gestió:** Documentació de la WBS, matriu de riscos, anàlisi de stakeholders, pressupost i cronograma d'implementació.
+  * Clara Herraez Rodríguez
 
----
+  * Lucía López Soto
 
-## 4. Rols de l'Equip
-* **Project Manager / Coordinació General:** Supervisió del cronograma, seguiment de terminis, lliurables i comunicació institucional.
-* **Responsable d'Investigació i Dades:** Recollida de dades a cafeteries, càlculs d'estimació de biomassa i estat de l'art en valorització.
-* **Responsable Tècnic i Prototipatge:** Desenvolupament del demostrador físic/digital, prototip de recollida i suport a la web/dashboard.
-* **Responsable de Comunicació, Stakeholders i Disseny:** Redacció de la memòria, mapatge d'actors clau (servei de restauració, neteja, estudiants) i suport audiovisual.
+  * Laia Planella Colomeda
+
+  * Júlia Sicart Alomar
+
+* **Professorat:** Dario Cottafava
+
+## 2. Descripció del Projecte
+
+Cada dia, les cafeteries de la UAB generen un elevat volum de marro de cafè (\~4 kg diaris per cafeteria) que habitualment acaba a l'abocador o a la incineradora, generant emissions de metà i $\text{CO}_2$. Paral·lelament, els **Horts de la UAB** requereixen aportacions constants de matèria orgànica per millorar la qualitat del sòl.
+
+**Circular Cafè UAB** proposa un circuit tancat i de proximitat dins el mateix campus:
+
+1. **Separació en origen:** Instal·lació de cubells hermètics de 20 L a les barres de les cafeteries adherides i formació al personal.
+
+2. **Ruta de recollida i pesatge:** Recollida setmanal gestionada amb voluntariat i registre digital dels quilos aportats.
+
+3. **Compromís i valorització:** Transformació del marro en compost als Horts de la UAB i derivació d'una fracció al **CircuLab** per a la recerca en nous biomaterials, substrats per a bolets i altres aplicacions circulars.
+
+4. **Gamificació i transparència:** Competició interfacultats amb rànquing en temps real, podi, premis en projectes de sostenibilitat i descomptes per a la comunitat universitària.
+
+## 3. Resultats i Lliurables Completats
+
+### A. Plataforma Web Interactiva (`index.html`, `style.css`, `app.js`)
+
+S'ha desenvolupat una aplicació web *frontend* (HTML5, CSS3 i JavaScript *vanilla* amb mapes interactius via **Leaflet** i persistència simulada amb `localStorage`) estructurada en **tres vistes diferenciades per rols**:
+
+1. **Pantalla 1 — Projecte i Impacte (Vista Pública):**
+
+   * **Panell d'impacte en temps real:** Quilos de marro recollits, emissions de $\text{CO}_2\text{e}$ evitades (amb selector de factor d'emissió: $1,1$, $0,7$ o $0,6\text{ kg }\text{CO}_2\text{e}/\text{kg}$), compost estimat generat i barra de progrés cap a l'objectiu pilot de $400\text{ kg}$.
+
+   * **Mapa interactiu del campus:** Geolocalització de les 10 cafeteries i punts de restauració de Bellaterra i Sabadell amb detall de les aportacions de cada centre.
+
+   * **Rànquing i Podi:** Classificació en directe per facultats fins al tancament de la competició (30 de juny de 2027).
+
+   * **Divulgació i CircuLab:** Explicació del procés circular, línies de recerca de biomaterials, taula de premis/descomptes i formulari per concertar visites al CircuLab.
+
+2. **Pantalla 2 — Entrada de dades (Personal de Cafeteria):**
+
+   * Accés restringit per a cadascuna de les 10 cafeteries participants.
+
+   * Formulari ràpid de registre de recollides (data, kg, observacions), resum de posició al rànquing, protocol operatiu i històric d'entregues pròpies.
+
+3. **Pantalla 3 — Administració (Equip Gestor):**
+
+   * Taula resum de l'estat operatiu de totes les cafeteries i compost estimat.
+
+   * Control i auditoria de tots els registres d'entrada (amb filtre per facultat i opció d'eliminar entrades errònies).
+
+   * Exportació de totes les dades en format **CSV** i opció de restabliment de dades de demostració.
+
+   * Gestió de les sol·licituds de visita al CircuLab rebudes des del formulari públic.
+
+### B. Memòria Tècnica i Pla de Gestió (`MEMÒRIA.pdf`)
+
+Documentació completa de l'abast, viabilitat i planificació del pilot de 4 setmanes (30 dies laborals incloent preparació i avaluació):
+
+* **Planificació i Camí Crític (PERT / Gantt):** Seqüenciació de 9 tasques clau i assignació de responsabilitats mitjançant **Matriu RACI**.
+
+* **Pressupost i Anàlisi Cost-Benefici:** Inversió inicial ajustada a **350 €** en material reutilitzable (cubells hermètics, bàscules digitals, cartelleria, compostera modular i EPIs), assolint un cost de $0,88\text{ €}/\text{kg}$ de marro desviat i fins a $440\text{ kg}$ de $\text{CO}_2\text{e}$ evitats.
+
+* **Gestió de Riscos i Stakeholders:** Matriu de probabilitat/impacte amb mesures preventives i mapa Poder-Interès dels agents del campus.
+
+* **Teoria del Canvi:** Definició d'*inputs*, activitats, *outputs*, *outcomes* i impactes directes, indirectes i induïts.
+
+## 4. Estructura del Repositori
+
+```
+projecte_cafe_uab/
+├── index.html      # Estructura de les 3 pantalles (Pública, Cafeteria i Administració) i modal d'accés
+├── style.css       # Full d'estils responsiu amb identitat visual UAB
+├── app.js          # Lògica d'autenticació per rols, càlculs d'impacte, mapa Leaflet i gestió de dades
+├── MEMÒRIA.pdf     # Memòria completa del projecte de Gestió de Projectes (GCIS, UAB)
+└── README.md       # Documentació general del repositori
+
+```
+
+## 5. Ús i Credencials de Prova (Demostració Web)
+
+Per provar la web en local només cal obrir el fitxer `index.html` en qualsevol navegador web modern (amb connexió a Internet per carregar la capa del mapa Leaflet).
+
+Al botó **"Inicia sessió"** de la barra superior es poden utilitzar els següents perfils de prova:
+
+| Rol | Usuari | Contrasenya | Accés | 
+| ----- | ----- | ----- | ----- | 
+| **Administració** | `admin` | `admin123` | Panell de gestió, auditoria, CSV i visites | 
+| **Estudiant / Usuari** | `estudiant` | `uab123` | Vista pública amb sessió iniciada | 
+| **Cafeteria (Enginyeria)** | `enginyeria` | `enginyeria123` | Registre de quilos de l'Escola d'Enginyeria | 
+| **Cafeteria (Altres)** | `<usuari>` | `<usuari>123` | `rectorat`, `placa`, `medicina`, `lletres`, `socials`, `biociencies`, `veterinaria`, `comunicacio`, `sabadell` | 
